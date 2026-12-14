@@ -1,0 +1,94 @@
+spring:
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          connectiontimeout: ${SMTP_CONNECT_TIMEOUT_MS:5000}
+          timeout: ${SMTP_READ_TIMEOUT_MS:20000}
+          writetimeout: ${SMTP_WRITE_TIMEOUT_MS:20000}
+          starttls:
+            enable: ${SMTP_STARTTLS:true}
+  application:
+    name: hospital-appointment-booking
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8081}
+  error:
+    include-message: never
+
+app:
+  bootstrap:
+    admin:
+      email: ${APP_BOOTSTRAP_ADMIN_EMAIL:nidhimanaksingh@gmail.com}
+      password: ${APP_BOOTSTRAP_ADMIN_PASSWORD:}
+  ai:
+    base-url: ${AI_BASE_URL:https://api.groq.com/openai}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:llama-3.1-8b-instant}
+    connect-timeout-ms: ${AI_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${AI_READ_TIMEOUT_MS:20000}
+  video-calls:
+    base-url: ${JITSI_BASE_URL:https://meet.jit.si}
+  payments:
+    appointment-amount-paise: ${APPOINTMENT_AMOUNT_PAISE:}
+    razorpay:
+      base-url: https://api.razorpay.com/v1
+      test-key-id: ${RAZORPAY_TEST_KEY_ID:}
+      test-key-secret: ${RAZORPAY_TEST_KEY_SECRET:}
+      connect-timeout-ms: ${RAZORPAY_CONNECT_TIMEOUT_MS:5000}
+      read-timeout-ms: ${RAZORPAY_READ_TIMEOUT_MS:20000}
+  notifications:
+    email:
+      enabled: ${EMAIL_NOTIFICATIONS_ENABLED:false}
+      from: ${EMAIL_FROM:}
+    sms:
+      enabled: ${SMS_NOTIFICATIONS_ENABLED:false}
+      api-url: ${SMS_API_URL:}
+      api-token: ${SMS_API_TOKEN:}
+      sender-id: ${SMS_SENDER_ID:}
+      connect-timeout-ms: ${SMS_CONNECT_TIMEOUT_MS:5000}
+      read-timeout-ms: ${SMS_READ_TIMEOUT_MS:20000}
+  medication-reminders:
+    scan-delay-ms: ${MEDICATION_REMINDER_SCAN_DELAY_MS:60000}
+  medical-reports:
+    directory: ${MEDICAL_REPORTS_DIRECTORY:./secure-uploads}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: ${JWT_EXPIRATION_MS:3600000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -1,0 +1,14 @@
+target/
+.tools/
+node_modules/
+frontend/dist/
+.env.local
+.env.*.local
+.tsupgrader/
+.idea/
+.vscode/
+*.iml
+.env
+*.log
+.DS_Store
+secure-uploads/*
